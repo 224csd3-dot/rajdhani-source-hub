@@ -38,9 +38,9 @@ const categories = [
 ];
 
 const stats = [
-  { value: "15+", label: "Years Experience" },
+  { value: "5+", label: "Years Experience" },
   { value: "500+", label: "Products" },
-  { value: "28", label: "States Covered" },
+  { value: "18", label: "States Covered" },
   { value: "10K+", label: "Happy Farmers" },
 ];
 
@@ -183,7 +183,7 @@ export default function Index() {
                 className="rounded-lg shadow-elevated"
               />
               <div className="absolute -bottom-4 -left-4 rounded-lg bg-secondary p-4 text-secondary-foreground shadow-lg sm:-bottom-6 sm:-left-6 sm:p-6">
-                <div className="text-2xl font-bold sm:text-3xl">15+</div>
+              <div className="text-2xl font-bold sm:text-3xl">5+</div>
                 <div className="text-xs sm:text-sm">Years of Excellence</div>
               </div>
             </div>
@@ -283,29 +283,6 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Pan-India Section */}
-      <section className="section-padding gradient-hero text-primary-foreground">
-        <div className="container-section">
-          <div className="mx-auto max-w-3xl text-center">
-            <MapPin className="mx-auto mb-4 h-12 w-12 text-secondary" />
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-              Serving Farmers Across All 28 States
-            </h2>
-            <p className="mb-8 text-lg text-primary-foreground/80">
-              From Kashmir to Kanyakumari, our products reach every corner of India through our 
-              extensive distribution network. We also export to international markets.
-            </p>
-            <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <Button variant="hero" size="lg" asChild>
-                <Link to="/contact">Find a Dealer Near You</Link>
-              </Button>
-              <Button variant="heroOutline" size="lg" asChild>
-                <Link to="/contact">Export Inquiries</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* CTA Section */}
       <section className="section-padding bg-background">
