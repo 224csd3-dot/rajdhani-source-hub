@@ -9,41 +9,41 @@ import productsImage from "@/assets/products-fittings.jpg";
 const values = [
   {
     icon: Target,
-    title: "Our Mission",
+    title: "Our Goal",
     description:
-      "To empower Indian agriculture with innovative, high-quality irrigation solutions that promote water conservation and increase crop yields.",
+      "To support sustainable farming with efficient water-saving solutions that help farmers conserve water and increase crop yields.",
   },
   {
     icon: Award,
     title: "Quality First",
     description:
-      "Every product undergoes rigorous quality testing to ensure it meets international standards and delivers consistent performance.",
+      "Every product uses high-quality materials with accurate performance, meeting export-quality standards for global markets.",
   },
   {
     icon: Users,
     title: "Farmer Focused",
     description:
-      "We design our products keeping the Indian farmer in mind - durable, easy to install, and priced affordably.",
+      "Competitive pricing, fast delivery, and farmer-friendly products designed for modern agriculture needs.",
   },
 ];
 
 const highlights = [
-  "High-grade virgin polymer materials",
-  "Precision-engineered for accurate flow rates",
-  "UV-stabilized for outdoor durability",
-  "ISO-certified manufacturing processes",
-  "Extensive dealer network across India",
-  "Technical support and after-sales service",
-  "Custom solutions for large farms",
-  "Export-ready packaging and compliance",
+  "High-quality materials for durability",
+  "Accurate performance in all conditions",
+  "Competitive pricing for all farm sizes",
+  "Fast delivery across India",
+  "Export quality materials & standards",
+  "All-India supply & international exports",
+  "Strong & reliable farmer-friendly products",
+  "Complete range of Polyfittings & Mini Sprinklers",
 ];
 
 const milestones = [
-  { year: "2008", event: "Company Founded", description: "Started operations in Rajasthan" },
-  { year: "2012", event: "Pan-India Expansion", description: "Expanded to 15 states" },
-  { year: "2016", event: "Export Certification", description: "Achieved export-quality standards" },
-  { year: "2020", event: "10,000 Farmers", description: "Reached landmark customer milestone" },
-  { year: "2024", event: "Full India Coverage", description: "Present in all 28 states" },
+  { year: "2010", event: "Company Founded", description: "Started operations in Gujarat (GIDC Halol)" },
+  { year: "2014", event: "Pan-India Expansion", description: "Expanded to 15+ states" },
+  { year: "2018", event: "Export Certification", description: "Achieved export-quality standards" },
+  { year: "2021", event: "10,000+ Farmers", description: "Reached landmark customer milestone" },
+  { year: "2024", event: "Full India Coverage", description: "Present in all 28 states with international exports" },
 ];
 
 export default function About() {
@@ -101,16 +101,16 @@ export default function About() {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Rajdhani Poly Tech was founded with a simple mission: to make quality irrigation 
-                  accessible to every Indian farmer. Starting from a small manufacturing unit in 
-                  Rajasthan, we have grown to become one of the leading producers of drip irrigation 
-                  systems and poly fittings in India.
+                  Rajdhani Polytech is a trusted manufacturer of drip irrigation components, 
+                  delivering strong, reliable, and farmer-friendly products for modern agriculture. 
+                  Based in GIDC Halol, Gujarat, we have grown to become one of the leading producers 
+                  of drip irrigation systems and poly fittings in India.
                 </p>
                 <p>
-                  Our journey has been marked by continuous innovation, unwavering commitment to 
-                  quality, and deep understanding of the Indian agricultural landscape. Today, our 
-                  products serve over 10,000 farmers across all 28 states, helping them conserve 
-                  water while improving crop yields.
+                  Our product range includes high-quality Polyfittings and Mini Sprinkler Fittings, 
+                  designed to meet the demanding needs of Indian agriculture. We serve farmers 
+                  across all 28 states and export internationally, helping them conserve water 
+                  while improving crop yields.
                 </p>
                 <p>
                   As a proud "Make in India" company, we combine international quality standards 
