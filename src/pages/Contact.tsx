@@ -1,0 +1,290 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+
+const contactInfo = [
+  {
+    icon: MapPin,
+    title: "Visit Us",
+    lines: ["Industrial Area, Jaipur", "Rajasthan, India - 302012"],
+  },
+  {
+    icon: Phone,
+    title: "Call Us",
+    lines: ["+91 98765 43210", "+91 98765 43211"],
+  },
+  {
+    icon: Mail,
+    title: "Email Us",
+    lines: ["info@rajdhanipolytech.com", "sales@rajdhanipolytech.com"],
+  },
+  {
+    icon: Clock,
+    title: "Business Hours",
+    lines: ["Monday - Saturday", "9:00 AM - 6:00 PM IST"],
+  },
+];
+
+const productInterests = [
+  "Start Connectors",
+  "Nipples & Couplings",
+  "Elbows & Tees",
+  "Ball Valves",
+  "Service Saddles",
+  "Complete Drip System",
+  "Bulk Order",
+  "Dealership Inquiry",
+  "Other",
+];
+
+export default function Contact() {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    productInterest: "",
+    message: "",
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Simulate form submission
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    toast({
+      title: "Inquiry Submitted!",
+      description: "We'll get back to you within 24 hours.",
+    });
+
+    // Reset form
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      productInterest: "",
+      message: "",
+    });
+  };
+
+  return (
+    <>
+      <title>Contact Us - Rajdhani Poly Tech | Get a Quote</title>
+      <meta
+        name="description"
+        content="Contact Rajdhani Poly Tech for product inquiries, bulk orders, or dealership opportunities. We're here to help with all your irrigation needs."
+      />
+
+      {/* Hero Section */}
+      <section className="gradient-hero py-16 text-primary-foreground md:py-20">
+        <div className="container-section">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mx-auto max-w-3xl text-center"
+          >
+            <h1 className="mb-4 text-4xl font-bold md:text-5xl">Get In Touch</h1>
+            <p className="text-lg text-primary-foreground/80">
+              Have questions about our products? Need a quote for your project? We're here to help.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="section-padding bg-background">
+        <div className="container-section">
+          <div className="grid gap-12 lg:grid-cols-2">
+            {/* Contact Form */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+            >
+              <Card className="border-0 shadow-elevated">
+                <CardContent className="p-6 md:p-8">
+                  <h2 className="mb-6 text-2xl font-bold text-foreground">Send Us a Message</h2>
+
+                  {isSubmitted ? (
+                    <div className="py-12 text-center">
+                      <CheckCircle className="mx-auto mb-4 h-16 w-16 text-secondary" />
+                      <h3 className="mb-2 text-xl font-semibold text-foreground">Thank You!</h3>
+                      <p className="mb-6 text-muted-foreground">
+                        Your inquiry has been submitted. Our team will contact you within 24 hours.
+                      </p>
+                      <Button variant="outline" onClick={() => setIsSubmitted(false)}>
+                        Send Another Message
+                      </Button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="space-y-2">
+                          <Label htmlFor="name">Full Name *</Label>
+                          <Input
+                            id="name"
+                            required
+                            placeholder="Your name"
+                            value={formData.name}
+                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="phone">Phone Number *</Label>
+                          <Input
+                            id="phone"
+                            type="tel"
+                            required
+                            placeholder="+91 98765 43210"
+                            value={formData.phone}
+                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email Address *</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          required
+                          placeholder="your.email@example.com"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="product">Product Interest</Label>
+                        <Select
+                          value={formData.productInterest}
+                          onValueChange={(value) =>
+                            setFormData({ ...formData, productInterest: value })
+                          }
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a product category" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {productInterests.map((product) => (
+                              <SelectItem key={product} value={product}>
+                                {product}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="message">Message *</Label>
+                        <Textarea
+                          id="message"
+                          required
+                          placeholder="Tell us about your requirements..."
+                          rows={5}
+                          value={formData.message}
+                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        />
+                      </div>
+
+                      <Button
+                        type="submit"
+                        variant="cta"
+                        size="lg"
+                        className="w-full"
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? (
+                          "Sending..."
+                        ) : (
+                          <>
+                            Send Inquiry
+                            <Send className="ml-2 h-4 w-4" />
+                          </>
+                        )}
+                      </Button>
+                    </form>
+                  )}
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Contact Info */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="space-y-6"
+            >
+              <div>
+                <h2 className="mb-2 text-2xl font-bold text-foreground">Contact Information</h2>
+                <p className="text-muted-foreground">
+                  Reach out to us through any of the channels below.
+                </p>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {contactInfo.map((info) => (
+                  <Card key={info.title} className="border bg-card">
+                    <CardContent className="p-4">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary/10">
+                        <info.icon className="h-5 w-5 text-secondary" />
+                      </div>
+                      <h3 className="mb-1 font-semibold text-foreground">{info.title}</h3>
+                      {info.lines.map((line) => (
+                        <p key={line} className="text-sm text-muted-foreground">
+                          {line}
+                        </p>
+                      ))}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Map */}
+              <Card className="overflow-hidden border">
+                <div className="aspect-video w-full bg-muted">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d227748.99973450298!2d75.65046970227038!3d26.88544791796718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4adf4c57e281%3A0xce1c63a0cf22e09!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1703318400000!5m2!1sen!2sin"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Rajdhani Poly Tech Location"
+                  />
+                </div>
+              </Card>
+
+              {/* Quick Note */}
+              <Card className="border-0 bg-secondary/10">
+                <CardContent className="p-6">
+                  <h3 className="mb-2 font-semibold text-foreground">For Urgent Inquiries</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Need immediate assistance? Call our sales hotline at{" "}
+                    <a href="tel:+919876543210" className="font-medium text-secondary">
+                      +91 98765 43210
+                    </a>{" "}
+                    for fastest response.
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
