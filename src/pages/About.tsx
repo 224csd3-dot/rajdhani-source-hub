@@ -227,8 +227,8 @@ export default function About() {
           </div>
 
           <div className="relative">
-            <div className="absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 bg-border md:block" />
-            <div className="space-y-8">
+            <div className="absolute left-4 top-0 h-full w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
+            <div className="space-y-6 md:space-y-8">
               {milestones.map((milestone, index) => (
                 <motion.div
                   key={milestone.year}
@@ -236,12 +236,16 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className={`flex items-center gap-8 ${
-                    index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                  }`}
+                  className="relative pl-10 md:pl-0"
                 >
-                  <div className="flex-1 md:text-right">
-                    {index % 2 === 0 && (
+                  {/* Mobile dot */}
+                  <div className="absolute left-2.5 top-6 h-3 w-3 rounded-full bg-secondary md:hidden" />
+                  
+                  {/* Desktop layout */}
+                  <div className={`hidden items-center gap-8 md:flex ${
+                    index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                  }`}>
+                    <div className={`flex-1 ${index % 2 === 0 ? "text-right" : ""}`}>
                       <Card className="border-0 bg-card">
                         <CardContent className="p-6">
                           <div className="mb-1 text-2xl font-bold text-secondary">{milestone.year}</div>
@@ -249,24 +253,15 @@ export default function About() {
                           <div className="text-sm text-muted-foreground">{milestone.description}</div>
                         </CardContent>
                       </Card>
-                    )}
+                    </div>
+                    <div className="relative z-10 h-4 w-4 rounded-full bg-secondary" />
+                    <div className="flex-1" />
                   </div>
-                  <div className="relative z-10 hidden h-4 w-4 rounded-full bg-secondary md:block" />
-                  <div className="flex-1">
-                    {index % 2 !== 0 && (
-                      <Card className="border-0 bg-card">
-                        <CardContent className="p-6">
-                          <div className="mb-1 text-2xl font-bold text-secondary">{milestone.year}</div>
-                          <div className="mb-1 font-semibold text-foreground">{milestone.event}</div>
-                          <div className="text-sm text-muted-foreground">{milestone.description}</div>
-                        </CardContent>
-                      </Card>
-                    )}
-                  </div>
-                  {/* Mobile view */}
-                  <Card className="flex-1 border-0 bg-card md:hidden">
-                    <CardContent className="p-6">
-                      <div className="mb-1 text-2xl font-bold text-secondary">{milestone.year}</div>
+                  
+                  {/* Mobile layout */}
+                  <Card className="border-0 bg-card md:hidden">
+                    <CardContent className="p-4 sm:p-6">
+                      <div className="mb-1 text-xl font-bold text-secondary sm:text-2xl">{milestone.year}</div>
                       <div className="mb-1 font-semibold text-foreground">{milestone.event}</div>
                       <div className="text-sm text-muted-foreground">{milestone.description}</div>
                     </CardContent>
