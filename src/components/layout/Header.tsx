@@ -52,11 +52,11 @@ export function Header() {
           {/* CTA Button */}
           <div className="hidden items-center gap-4 lg:flex">
             <a
-              href="tel:+919876543210"
+              href="tel:+918140499728"
               className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
             >
               <Phone className="h-4 w-4" />
-              <span>+91 98765 43210</span>
+              <span>+91 81404 99728</span>
             </a>
             <Button variant="cta" asChild>
               <Link to="/contact">Get Quote</Link>

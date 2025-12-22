@@ -10,18 +10,18 @@ import farmImage from "@/assets/farm-aerial.jpg";
 const strengths = [
   {
     icon: Shield,
-    title: "Premium Quality",
-    description: "High-grade virgin materials ensuring durability and long service life.",
+    title: "High-Quality Materials",
+    description: "Premium materials ensuring durability and long service life for all products.",
   },
   {
     icon: Droplets,
-    title: "Water Efficiency",
+    title: "Accurate Performance",
     description: "Precision-engineered fittings for optimal water distribution and minimal wastage.",
   },
   {
     icon: Truck,
-    title: "Pan-India Supply",
-    description: "Comprehensive distribution network serving farmers across all states.",
+    title: "Fast Delivery",
+    description: "All-India supply network with international exports and quick turnaround.",
   },
   {
     icon: Award,
@@ -31,10 +31,10 @@ const strengths = [
 ];
 
 const categories = [
-  { name: "Start Connectors", count: "12+ variants", image: productsImage },
-  { name: "Nipples & Couplings", count: "15+ variants", image: productsImage },
-  { name: "Elbows & Tees", count: "20+ variants", image: productsImage },
-  { name: "Ball Valves", count: "8+ variants", image: productsImage },
+  { name: "Polyfittings", count: "50+ variants", image: productsImage },
+  { name: "Mini Sprinkler Fittings", count: "20+ variants", image: productsImage },
+  { name: "Start Connectors & Nipples", count: "25+ variants", image: productsImage },
+  { name: "Elbows, Tees & Valves", count: "30+ variants", image: productsImage },
 ];
 
 const stats = [
@@ -96,8 +96,8 @@ export default function Index() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80"
             >
-              Empowering Indian agriculture with high-quality, export-grade irrigation solutions. 
-              Built for performance, priced for farmers.
+              Strong, reliable, and farmer-friendly products for modern agriculture. 
+              Moving towards the Green Revolution with competitive pricing and fast delivery.
             </motion.p>
 
             <motion.div
@@ -152,16 +152,16 @@ export default function Index() {
                 Leading the Way in Sustainable Agriculture
               </h2>
               <p className="mb-6 text-lg leading-relaxed text-muted-foreground">
-                Rajdhani Poly Tech is a premier manufacturer of drip irrigation systems and poly fittings, 
-                committed to supporting Indian farmers with high-quality, affordable solutions for 
-                water-efficient farming.
+                Rajdhani Polytech is a trusted manufacturer of drip irrigation components, 
+                delivering strong, reliable, and farmer-friendly products for modern agriculture 
+                with competitive pricing and fast delivery.
               </p>
               <ul className="mb-8 space-y-3">
                 {[
-                  "High-grade virgin materials for durability",
-                  "Precision manufacturing for accurate performance",
-                  "Competitive pricing for all farm sizes",
-                  "Export-quality standards & certifications",
+                  "High-quality materials for durability",
+                  "Accurate performance in all conditions",
+                  "Competitive pricing with fast delivery",
+                  "Export quality materials for global markets",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-foreground">
                     <CheckCircle className="h-5 w-5 shrink-0 text-secondary" />

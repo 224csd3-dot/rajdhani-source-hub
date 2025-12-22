@@ -13,17 +13,17 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    lines: ["Industrial Area, Jaipur", "Rajasthan, India - 302012"],
+    lines: ["C-1-B/1915, G.I.D.C., Halol 389350", "Dist. Panchmahal, Gujarat, India"],
   },
   {
     icon: Phone,
     title: "Call Us",
-    lines: ["+91 98765 43210", "+91 98765 43211"],
+    lines: ["+91 81404 99728"],
   },
   {
     icon: Mail,
     title: "Email Us",
-    lines: ["info@rajdhanipolytech.com", "sales@rajdhanipolytech.com"],
+    lines: ["info@rajdhanipolytech.com"],
   },
   {
     icon: Clock,
@@ -255,15 +255,15 @@ export default function Contact() {
               {/* Map */}
               <Card className="overflow-hidden border">
                 <div className="aspect-video w-full bg-muted">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d227748.99973450298!2d75.65046970227038!3d26.88544791796718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4adf4c57e281%3A0xce1c63a0cf22e09!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1703318400000!5m2!1sen!2sin"
+                    <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.8!2d73.4647!3d22.5017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e0e5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sGIDC%2C%20Halol%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1703318400000!5m2!1sen!2sin"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Rajdhani Poly Tech Location"
+                    title="Rajdhani Poly Tech Location - GIDC Halol, Gujarat"
                   />
                 </div>
               </Card>
@@ -274,8 +274,8 @@ export default function Contact() {
                   <h3 className="mb-2 font-semibold text-foreground">For Urgent Inquiries</h3>
                   <p className="text-sm text-muted-foreground">
                     Need immediate assistance? Call our sales hotline at{" "}
-                    <a href="tel:+919876543210" className="font-medium text-secondary">
-                      +91 98765 43210
+                    <a href="tel:+918140499728" className="font-medium text-secondary">
+                      +91 81404 99728
                     </a>{" "}
                     for fastest response.
                   </p>

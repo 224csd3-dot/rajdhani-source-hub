@@ -79,13 +79,13 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                 <span className="text-sm text-primary-foreground/80">
-                  Industrial Area, Jaipur,<br />Rajasthan, India
+                  C-1-B/1915, G.I.D.C., Halol 389350,<br />Dist. Panchmahal, Gujarat, India
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-secondary" />
-                <a href="tel:+919876543210" className="text-sm text-primary-foreground/80 hover:text-primary-foreground">
-                  +91 98765 43210
+                <a href="tel:+918140499728" className="text-sm text-primary-foreground/80 hover:text-primary-foreground">
+                  +91 81404 99728
                 </a>
               </li>
               <li className="flex items-center gap-3">
