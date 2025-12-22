@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Droplets, Shield, Truck, Award, CheckCircle, MapPin } from "lucide-react";
+import { ArrowRight, Droplets, Shield, Truck, Award, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import heroImage from "@/assets/hero-irrigation.jpg";
-import productsImage from "@/assets/products-fittings.jpg";
 import farmImage from "@/assets/farm-aerial.jpg";
+import startConnectorImg from "@/assets/products/start-connector.jpg";
+import elbowImg from "@/assets/products/elbow.jpg";
+import teeImg from "@/assets/products/tee.jpg";
+import ballValveImg from "@/assets/products/ball-valve.jpg";
 
 const strengths = [
   {
@@ -31,10 +34,10 @@ const strengths = [
 ];
 
 const categories = [
-  { name: "Polyfittings", count: "50+ variants", image: productsImage },
-  { name: "Mini Sprinkler Fittings", count: "20+ variants", image: productsImage },
-  { name: "Start Connectors & Nipples", count: "25+ variants", image: productsImage },
-  { name: "Elbows, Tees & Valves", count: "30+ variants", image: productsImage },
+  { name: "Start Connectors", count: "15+ variants", image: startConnectorImg },
+  { name: "Elbows & Bends", count: "20+ variants", image: elbowImg },
+  { name: "Tees & Joints", count: "25+ variants", image: teeImg },
+  { name: "Ball Valves", count: "10+ variants", image: ballValveImg },
 ];
 
 const stats = [
@@ -262,11 +265,11 @@ export default function Index() {
               >
                 <Link to="/products" className="group block">
                   <Card className="overflow-hidden border-0 transition-all hover:shadow-elevated">
-                    <div className="aspect-[4/3] overflow-hidden bg-muted">
+                    <div className="aspect-[4/3] overflow-hidden bg-black">
                       <img
                         src={category.image}
                         alt={category.name}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                     <CardContent className="p-4">
