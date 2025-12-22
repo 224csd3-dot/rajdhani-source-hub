@@ -55,7 +55,7 @@ export default function Index() {
       />
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] overflow-hidden">
+      <section className="relative min-h-[85vh] overflow-hidden md:min-h-[90vh]">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img
@@ -63,18 +63,18 @@ export default function Index() {
             alt="Drip irrigation system in agricultural field"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/90 to-primary/80 md:via-primary/85 md:to-primary/70" />
         </div>
 
         {/* Content */}
-        <div className="container-section relative z-10 flex min-h-[90vh] items-center">
-          <div className="max-w-3xl py-20">
+        <div className="container-section relative z-10 flex min-h-[85vh] items-center pb-24 pt-8 md:min-h-[90vh] md:pb-32 md:pt-0">
+          <div className="w-full max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="mb-4 inline-block rounded-full bg-secondary/20 px-4 py-1.5 text-sm font-medium text-secondary">
+              <span className="mb-4 inline-block rounded-full bg-secondary/20 px-3 py-1 text-xs font-medium text-secondary sm:px-4 sm:py-1.5 sm:text-sm">
                 Trusted by 10,000+ Farmers Across India
               </span>
             </motion.div>
@@ -83,7 +83,7 @@ export default function Index() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-6 text-4xl font-bold leading-tight text-primary-foreground md:text-5xl lg:text-6xl"
+              className="mb-4 text-3xl font-bold leading-tight text-primary-foreground sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl"
             >
               Manufacturers of
               <span className="block text-secondary">Drip Irrigation</span>
@@ -94,7 +94,7 @@ export default function Index() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80"
+              className="mb-6 max-w-xl text-base leading-relaxed text-primary-foreground/80 sm:mb-8 sm:text-lg"
             >
               Strong, reliable, and farmer-friendly products for modern agriculture. 
               Moving towards the Green Revolution with competitive pricing and fast delivery.
@@ -104,15 +104,15 @@ export default function Index() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col gap-4 sm:flex-row"
+              className="flex flex-col gap-3 sm:flex-row sm:gap-4"
             >
-              <Button variant="hero" size="xl" asChild>
+              <Button variant="hero" size="lg" className="w-full sm:w-auto sm:px-8" asChild>
                 <Link to="/products">
                   View Products
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button variant="heroOutline" size="xl" asChild>
+              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto sm:px-8" asChild>
                 <Link to="/contact">Contact Us</Link>
               </Button>
             </motion.div>
@@ -122,7 +122,7 @@ export default function Index() {
         {/* Stats Bar */}
         <div className="absolute bottom-0 left-0 right-0 bg-primary-dark/80 backdrop-blur-sm">
           <div className="container-section">
-            <div className="grid grid-cols-2 gap-4 py-6 md:grid-cols-4 md:gap-8">
+            <div className="grid grid-cols-2 gap-2 py-4 sm:gap-4 sm:py-6 md:grid-cols-4 md:gap-8">
               {stats.map((stat, index) => (
                 <motion.div
                   key={stat.label}
@@ -131,8 +131,8 @@ export default function Index() {
                   transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="text-2xl font-bold text-secondary md:text-3xl">{stat.value}</div>
-                  <div className="text-sm text-primary-foreground/70">{stat.label}</div>
+                  <div className="text-xl font-bold text-secondary sm:text-2xl md:text-3xl">{stat.value}</div>
+                  <div className="text-xs text-primary-foreground/70 sm:text-sm">{stat.label}</div>
                 </motion.div>
               ))}
             </div>
@@ -143,48 +143,48 @@ export default function Index() {
       {/* About Section */}
       <section className="section-padding bg-background">
         <div className="container-section">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div>
               <span className="mb-2 text-sm font-semibold uppercase tracking-wider text-secondary">
                 About Us
               </span>
-              <h2 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">
+              <h2 className="mb-4 text-2xl font-bold text-foreground sm:mb-6 sm:text-3xl md:text-4xl">
                 Leading the Way in Sustainable Agriculture
               </h2>
-              <p className="mb-6 text-lg leading-relaxed text-muted-foreground">
+              <p className="mb-4 text-base leading-relaxed text-muted-foreground sm:mb-6 sm:text-lg">
                 Rajdhani Polytech is a trusted manufacturer of drip irrigation components, 
                 delivering strong, reliable, and farmer-friendly products for modern agriculture 
                 with competitive pricing and fast delivery.
               </p>
-              <ul className="mb-8 space-y-3">
+              <ul className="mb-6 space-y-2 sm:mb-8 sm:space-y-3">
                 {[
                   "High-quality materials for durability",
                   "Accurate performance in all conditions",
                   "Competitive pricing with fast delivery",
                   "Export quality materials for global markets",
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-foreground">
-                    <CheckCircle className="h-5 w-5 shrink-0 text-secondary" />
+                  <li key={item} className="flex items-center gap-2 text-sm text-foreground sm:gap-3 sm:text-base">
+                    <CheckCircle className="h-4 w-4 shrink-0 text-secondary sm:h-5 sm:w-5" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <Button variant="default" size="lg" asChild>
+              <Button variant="default" size="lg" className="w-full sm:w-auto" asChild>
                 <Link to="/about">
                   Learn More About Us
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </div>
-            <div className="relative">
+            <div className="relative mt-8 lg:mt-0">
               <img
                 src={farmImage}
                 alt="Aerial view of irrigated farmland"
                 className="rounded-lg shadow-elevated"
               />
-              <div className="absolute -bottom-6 -left-6 rounded-lg bg-secondary p-6 text-secondary-foreground shadow-lg">
-                <div className="text-3xl font-bold">15+</div>
-                <div className="text-sm">Years of Excellence</div>
+              <div className="absolute -bottom-4 -left-4 rounded-lg bg-secondary p-4 text-secondary-foreground shadow-lg sm:-bottom-6 sm:-left-6 sm:p-6">
+                <div className="text-2xl font-bold sm:text-3xl">15+</div>
+                <div className="text-xs sm:text-sm">Years of Excellence</div>
               </div>
             </div>
           </div>
@@ -310,20 +310,20 @@ export default function Index() {
       {/* CTA Section */}
       <section className="section-padding bg-background">
         <div className="container-section">
-          <Card className="border-0 bg-secondary p-8 text-secondary-foreground md:p-12">
-            <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <Card className="border-0 bg-secondary p-6 text-secondary-foreground sm:p-8 md:p-12">
+            <div className="flex flex-col items-center justify-between gap-4 text-center sm:gap-6 md:flex-row md:text-left">
               <div>
-                <h2 className="mb-2 text-2xl font-bold md:text-3xl">
+                <h2 className="mb-2 text-xl font-bold sm:text-2xl md:text-3xl">
                   Ready to Upgrade Your Irrigation System?
                 </h2>
-                <p className="text-secondary-foreground/80">
+                <p className="text-sm text-secondary-foreground/80 sm:text-base">
                   Get in touch for bulk orders, dealership inquiries, or technical support.
                 </p>
               </div>
               <Button
                 variant="default"
-                size="xl"
-                className="shrink-0 bg-primary text-primary-foreground hover:bg-primary-light"
+                size="lg"
+                className="w-full shrink-0 bg-primary text-primary-foreground hover:bg-primary-light sm:w-auto md:px-8"
                 asChild
               >
                 <Link to="/contact">

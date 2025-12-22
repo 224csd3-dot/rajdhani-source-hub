@@ -254,8 +254,8 @@ export default function Contact() {
 
               {/* Map */}
               <Card className="overflow-hidden border">
-                <div className="aspect-video w-full bg-muted">
-                    <iframe
+                <div className="aspect-[4/3] w-full bg-muted sm:aspect-video">
+                  <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.8!2d73.4647!3d22.5017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e0e5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sGIDC%2C%20Halol%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1703318400000!5m2!1sen!2sin"
                     width="100%"
                     height="100%"

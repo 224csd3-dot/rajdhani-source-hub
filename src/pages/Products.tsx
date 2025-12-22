@@ -113,17 +113,20 @@ export default function Products() {
           </div>
 
           {/* Category Tabs */}
-          <div className="mb-8 flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <Button
-                key={category.id}
-                variant={activeCategory === category.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setActiveCategory(category.id)}
-              >
-                {category.name}
-              </Button>
-            ))}
+          <div className="-mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:mb-8 sm:px-0">
+            <div className="flex gap-2 pb-2 sm:flex-wrap sm:pb-0">
+              {categories.map((category) => (
+                <Button
+                  key={category.id}
+                  variant={activeCategory === category.id ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setActiveCategory(category.id)}
+                  className="shrink-0 whitespace-nowrap text-xs sm:text-sm"
+                >
+                  {category.name}
+                </Button>
+              ))}
+            </div>
           </div>
 
           {/* Products Grid */}
