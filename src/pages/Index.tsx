@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import heroImage from "@/assets/hero-irrigation.jpg";
 import farmImage from "@/assets/farm-aerial.jpg";
-import startConnectorImg from "@/assets/products/start-connector.jpg";
-import elbowImg from "@/assets/products/elbow.jpg";
-import teeImg from "@/assets/products/tee.jpg";
-import ballValveImg from "@/assets/products/ball-valve.jpg";
+import startConnectorImg from "@/assets/products/start-connector-12mm.jpg";
+import elbowImg from "@/assets/products/elbow-16mm.jpg";
+import teeImg from "@/assets/products/tee-16mm.jpg";
+import ballValveImg from "@/assets/products/ball-valve-32mm.jpg";
 
 const strengths = [
   {
