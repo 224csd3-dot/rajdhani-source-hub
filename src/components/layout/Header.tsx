@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo.png";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -21,14 +22,8 @@ export function Header() {
       <div className="container-section">
         <div className="flex h-16 items-center justify-between md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-              <span className="text-lg font-bold text-primary-foreground">R</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-bold text-primary md:text-xl">Rajdhani Poly Tech</span>
-              <span className="hidden text-xs text-muted-foreground md:block">Drip Irrigation & Poly Fittings</span>
-            </div>
+          <Link to="/" className="flex items-center">
+            <img src={logo} alt="Rajdhani Poly Tech" className="h-10 w-auto md:h-12" />
           </Link>
 
           {/* Desktop Navigation */}
