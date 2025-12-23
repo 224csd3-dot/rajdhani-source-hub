@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const footerLinks = {
   company: [
@@ -23,15 +24,7 @@ export function Footer() {
         <div className="grid gap-8 py-12 md:grid-cols-2 lg:grid-cols-4 lg:py-16">
           {/* Company Info */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                <span className="text-lg font-bold text-secondary-foreground">R</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-bold">Rajdhani Poly Tech</span>
-                <span className="text-xs text-primary-foreground/70">Drip Irrigation & Poly Fittings</span>
-              </div>
-            </div>
+            <img src={logo} alt="Rajdhani Poly Tech" className="h-10 w-auto brightness-0 invert" />
             <p className="mt-4 text-sm leading-relaxed text-primary-foreground/80">
               Leading manufacturer of high-quality drip irrigation systems and poly fittings, 
               committed to sustainable agriculture across India and beyond.
