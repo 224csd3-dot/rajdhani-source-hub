@@ -31,7 +31,8 @@ import threadTee32mm from "@/assets/products/thread-tee-32mm.jpg";
 import serviceSaddle63mm from "@/assets/products/service-saddle-63mm.jpg";
 import serviceSaddle75mm from "@/assets/products/service-saddle-75mm.jpg";
 import serviceSaddle90mm from "@/assets/products/service-saddle-90mm.jpg";
-import ballValve32mm from "@/assets/products/ball-valve-32mm.jpg";
+import ballValve32mmMF from "@/assets/products/ball-valve-32mm.jpg";
+import ballValve32mmFF from "@/assets/products/ball-valve-32mm-ff.jpg";
 
 // Product data with exact images from catalog
 const categories = [
@@ -84,9 +85,9 @@ const products = [
   { id: 22, name: "Service Saddle 75mm x 1\"", category: "service-saddles", sizes: ["75mm x 1\""], image: serviceSaddle75mm },
   { id: 23, name: "Service Saddle 90mm x 1\"", category: "service-saddles", sizes: ["90mm x 1\""], image: serviceSaddle90mm },
   
-  // Ball Valves - exact image from PDF
-  { id: 24, name: "32mm PP Single Union Ball Valve – F/F", category: "ball-valves", sizes: ["32mm"], image: ballValve32mm },
-  { id: 25, name: "32mm PP Single Union Ball Valve – M/F", category: "ball-valves", sizes: ["32mm"], image: ballValve32mm },
+  // Ball Valves - exact images from PDF
+  { id: 24, name: "32mm PP Single Union Ball Valve – F/F", category: "ball-valves", sizes: ["32mm"], image: ballValve32mmFF },
+  { id: 25, name: "32mm PP Single Union Ball Valve – M/F", category: "ball-valves", sizes: ["32mm"], image: ballValve32mmMF },
 ];
 
 export default function Products() {
