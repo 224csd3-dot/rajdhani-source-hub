@@ -265,7 +265,7 @@ export default function Index() {
               >
                 <Link to="/products" className="group block">
                   <Card className="overflow-hidden border-0 transition-all hover:shadow-elevated">
-                    <div className="aspect-[4/3] overflow-hidden bg-black">
+                    <div className="aspect-[4/3] overflow-hidden bg-muted">
                       <img
                         src={category.image}
                         alt={category.name}
