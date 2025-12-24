@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-
+import { supabase } from "@/integrations/supabase/client";
 const contactInfo = [
   {
     icon: MapPin,
@@ -60,24 +60,37 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const { data, error } = await supabase.functions.invoke("send-inquiry", {
+        body: formData,
+      });
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    toast({
-      title: "Inquiry Submitted!",
-      description: "We'll get back to you within 24 hours.",
-    });
+      if (error) throw error;
 
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      productInterest: "",
-      message: "",
-    });
+      setIsSubmitted(true);
+      toast({
+        title: "Inquiry Submitted!",
+        description: "We'll get back to you within 24 hours.",
+      });
+
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        productInterest: "",
+        message: "",
+      });
+    } catch (error: any) {
+      console.error("Error sending inquiry:", error);
+      toast({
+        title: "Error",
+        description: "Failed to send inquiry. Please try again or call us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
