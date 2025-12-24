@@ -34,7 +34,7 @@ serve(async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Rajdhani Poly Tech <onboarding@resend.dev>",
+        from: "Rajdhani Poly Tech <noreply@rajdhanipolytech.com>",
         to: ["info@rajdhanipolytech.com"],
         subject: `New Inquiry: ${productInterest || "General"} - ${name}`,
         html: `
@@ -79,7 +79,7 @@ serve(async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Rajdhani Poly Tech <onboarding@resend.dev>",
+        from: "Rajdhani Poly Tech <noreply@rajdhanipolytech.com>",
         to: [email],
         subject: "Thank you for your inquiry - Rajdhani Poly Tech",
         html: `
