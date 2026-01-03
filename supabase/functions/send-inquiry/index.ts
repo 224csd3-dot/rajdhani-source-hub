@@ -34,8 +34,8 @@ serve(async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Rajdhani Poly Tech <noreply@rajdhanipolytech.com>",
-        to: ["info@rajdhanipolytech.com"],
+        from: "Rajdhani Poly Tech <onboarding@resend.dev>",
+        to: ["parikhsmit1105@gmail.com"], // Temporary: using your Resend account email until domain is verified
         subject: `New Inquiry: ${productInterest || "General"} - ${name}`,
         html: `
           <h1>New Customer Inquiry</h1>
@@ -79,8 +79,8 @@ serve(async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Rajdhani Poly Tech <noreply@rajdhanipolytech.com>",
-        to: [email],
+        from: "Rajdhani Poly Tech <onboarding@resend.dev>",
+        to: ["parikhsmit1105@gmail.com"], // Temporary: customer emails also go to you until domain is verified
         subject: "Thank you for your inquiry - Rajdhani Poly Tech",
         html: `
           <h1>Thank you for contacting us, ${name}!</h1>
