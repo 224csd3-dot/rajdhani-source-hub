@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,11 +9,16 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+
+// Exact Google Maps coordinates for Rajdhani Poly Tech
+const GOOGLE_MAPS_URL = "https://www.google.com/maps?q=22.53525,73.4538056";
+const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d920.3!2d73.4538056!3d22.53525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDMyJzA2LjkiTiA3M8KwMjcnMTMuNyJF!5e1!3m2!1sen!2sin!4v1704000000000!5m2!1sen!2sin";
 const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
     lines: ["C-1-B/1915, G.I.D.C., Halol 389350", "Dist. Panchmahal, Gujarat, India"],
+    link: GOOGLE_MAPS_URL,
   },
   {
     icon: Phone,
@@ -252,14 +257,44 @@ export default function Contact() {
                   <Card key={info.title} className="border bg-card">
                     <CardContent className="p-4">
                       <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-secondary/10">
-                        <info.icon className="h-5 w-5 text-secondary" />
+                        {info.link ? (
+                          <a 
+                            href={info.link} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="transition-transform hover:scale-110"
+                            aria-label={`Open ${info.title} in Google Maps`}
+                          >
+                            <info.icon className="h-5 w-5 text-secondary" />
+                          </a>
+                        ) : (
+                          <info.icon className="h-5 w-5 text-secondary" />
+                        )}
                       </div>
                       <h3 className="mb-1 font-semibold text-foreground">{info.title}</h3>
-                      {info.lines.map((line) => (
-                        <p key={line} className="text-sm text-muted-foreground">
-                          {line}
-                        </p>
-                      ))}
+                      {info.link ? (
+                        <a 
+                          href={info.link} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="group"
+                        >
+                          {info.lines.map((line) => (
+                            <p key={line} className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                              {line}
+                            </p>
+                          ))}
+                          <span className="inline-flex items-center gap-1 text-xs text-secondary mt-1">
+                            View on Maps <ExternalLink className="h-3 w-3" />
+                          </span>
+                        </a>
+                      ) : (
+                        info.lines.map((line) => (
+                          <p key={line} className="text-sm text-muted-foreground">
+                            {line}
+                          </p>
+                        ))
+                      )}
                     </CardContent>
                   </Card>
                 ))}
@@ -269,7 +304,7 @@ export default function Contact() {
               <Card className="overflow-hidden border">
                 <div className="aspect-[4/3] w-full bg-muted sm:aspect-video">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.8!2d73.4647!3d22.5017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e0e5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sGIDC%2C%20Halol%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1703318400000!5m2!1sen!2sin"
+                    src={GOOGLE_MAPS_EMBED_URL}
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -279,6 +314,16 @@ export default function Contact() {
                     title="Rajdhani Poly Tech Location - GIDC Halol, Gujarat"
                   />
                 </div>
+                <a 
+                  href={GOOGLE_MAPS_URL} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+                >
+                  <MapPin className="h-4 w-4" />
+                  Open in Google Maps
+                  <ExternalLink className="h-4 w-4" />
+                </a>
               </Card>
 
               {/* Quick Note */}
