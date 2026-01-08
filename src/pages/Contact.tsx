@@ -302,18 +302,24 @@ export default function Contact() {
 
               {/* Map */}
               <Card className="overflow-hidden border">
-                <div className="aspect-[4/3] w-full bg-muted sm:aspect-video">
-                  <iframe
-                    src={GOOGLE_MAPS_EMBED_URL}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Rajdhani Poly Tech Location - GIDC Halol, Gujarat"
+                <a 
+                  href={GOOGLE_MAPS_URL} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="block aspect-[4/3] w-full bg-muted sm:aspect-video relative group overflow-hidden"
+                >
+                  <img 
+                    src={`https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/pin-l+16a34a(73.4538056,22.53525)/73.4538056,22.53525,15,0/600x400@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw`}
+                    alt="Rajdhani Poly Tech Location - GIDC Halol, Gujarat"
+                    className="w-full h-full object-cover"
                   />
-                </div>
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium flex items-center gap-2">
+                      <MapPin className="h-4 w-4" />
+                      View on Google Maps
+                    </span>
+                  </div>
+                </a>
                 <a 
                   href={GOOGLE_MAPS_URL} 
                   target="_blank" 
