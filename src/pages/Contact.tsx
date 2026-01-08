@@ -306,29 +306,27 @@ export default function Contact() {
                   href={GOOGLE_MAPS_URL} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="block aspect-[4/3] w-full bg-muted sm:aspect-video relative group overflow-hidden"
+                  className="block aspect-[4/3] w-full sm:aspect-video relative group overflow-hidden bg-gradient-to-br from-secondary/20 via-primary/10 to-secondary/20"
                 >
-                  <img 
-                    src={`https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/pin-l+16a34a(73.4538056,22.53525)/73.4538056,22.53525,15,0/600x400@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw`}
-                    alt="Rajdhani Poly Tech Location - GIDC Halol, Gujarat"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium flex items-center gap-2">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                      <MapPin className="h-8 w-8 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-1">Rajdhani Poly Tech</h4>
+                      <p className="text-sm text-muted-foreground">
+                        GIDC Halol, Gujarat, India
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        22°32'06.9"N 73°27'13.7"E
+                      </p>
+                    </div>
+                    <span className="bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium flex items-center gap-2 group-hover:bg-primary/90 transition-colors">
                       <MapPin className="h-4 w-4" />
                       View on Google Maps
+                      <ExternalLink className="h-4 w-4" />
                     </span>
                   </div>
-                </a>
-                <a 
-                  href={GOOGLE_MAPS_URL} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-                >
-                  <MapPin className="h-4 w-4" />
-                  Open in Google Maps
-                  <ExternalLink className="h-4 w-4" />
                 </a>
               </Card>
 
