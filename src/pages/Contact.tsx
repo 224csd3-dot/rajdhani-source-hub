@@ -12,7 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 // Exact Google Maps coordinates for Rajdhani Poly Tech
 const GOOGLE_MAPS_URL = "https://www.google.com/maps?q=22.53525,73.4538056";
-const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d920.3!2d73.4538056!3d22.53525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDMyJzA2LjkiTiA3M8KwMjcnMTMuNyJF!5e1!3m2!1sen!2sin!4v1704000000000!5m2!1sen!2sin";
+const GOOGLE_MAPS_EMBED_URL = "https://maps.google.com/maps?q=22.53525,73.4538056&t=&z=17&ie=UTF8&iwloc=&output=embed";
 const contactInfo = [
   {
     icon: MapPin,
