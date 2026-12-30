@@ -1,73 +1,38 @@
-# Welcome to your Lovable project
+# Rajdhani Poly Tech
 
-## Project info
+A responsive business website developed for Rajdhani Poly Tech, a manufacturer of drip irrigation systems and poly fittings based in Halol, Gujarat. The website showcases the company's products and provides a digital channel for customer inquiries, bulk orders and dealership requests.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Features
+- Responsive and professional business interface
+- Product catalog with categorized irrigation products
+- Dedicated company, product and contact pages
+- Customer inquiry form with Supabase integration
+- Form submission feedback and error handling
+- Interactive animations and mobile-friendly navigation
+- Business location and contact information
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
+## Tech Stack
+- React.js
 - TypeScript
-- React
-- shadcn-ui
+- Vite
 - Tailwind CSS
+- shadcn/ui
+- React Router
+- Framer Motion
+- Supabase (Edge Functions)
 
-## How can I deploy this project?
+## Live Website
+[Visit Rajdhani Poly Tech](https://www.rajdhanipolytech.live/)
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Getting Started
 
-## Can I connect a custom domain to my Lovable project?
+1. Install dependencies: `npm install`
+2. Start the development server: `npm run dev`
+3. Create a production build: `npm run build`
 
-Yes, you can!
+Supabase configuration is required for the inquiry form.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Maintainer
+Smit Parikh
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+The project uses a Lovable-assisted starting point and is maintained as a client website.
